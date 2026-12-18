@@ -14,12 +14,14 @@ function render() {
   const s = $("sort").value; l.sort((a, b) => s === "a" ? a.p - b.p : s === "d" ? b.p - a.p : b.n - a.n);
   $("grid").innerHTML = ""; l.forEach((h) => {
     const d = document.createElement("article"); d.className = "card";
-    const pic = document.createElement("div"); pic.className = "pic"; pic.style.background = `linear-gradient(135deg,${COL[h.id % 6]},#292524)`; pic.textContent = h.ty; d.appendChild(pic);
+    const pic = document.createElement("div"); pic.className = "pic"; pic.style.background = `radial-gradient(circle at 82% 18%,rgba(255,255,255,.55),transparent 34%),linear-gradient(135deg,${COL[h.id % 6]},#292524)`;
+    pic.innerHTML = '<svg viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V72h34V44h30v28h26V28h36v44h28V52h34v20h30V36h34v36h26v48z" fill="rgba(255,255,255,.20)"/><g fill="rgba(255,255,255,.75)"><rect x="44" y="54" width="8" height="8"/><rect x="100" y="40" width="8" height="8"/><rect x="112" y="56" width="8" height="8"/><rect x="164" y="62" width="8" height="8"/><rect x="228" y="48" width="8" height="8"/><rect x="240" y="64" width="8" height="8"/></g></svg>';
+    const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = h.ty + " · demo"; pic.appendChild(tag); d.appendChild(pic);
     const b = document.createElement("div"); b.className = "body";
     const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = txt; return e; };
     b.append(mk("div", "price", fmt(h.p)), mk("h3", "", h.t), mk("div", "meta", `${h.c} · ${h.b} bed · ${h.a} m²`));
     const a = document.createElement("div"); a.className = "acts";
-    const sv = mk("button", "ghost", saved.includes(h.id) ? "Saved ♥" : "Save ♡"); sv.type = "button"; sv.setAttribute("aria-pressed", saved.includes(h.id)); sv.onclick = () => { saved = saved.includes(h.id) ? saved.filter((x) => x !== h.id) : [...saved, h.id]; try { localStorage.setItem("cedar-saved", JSON.stringify(saved)); } catch (e) {} render(); };
+    const sv = mk("button", "ghost", saved.includes(h.id) ? "Saved" : "Save"); sv.type = "button"; sv.setAttribute("aria-pressed", saved.includes(h.id)); sv.onclick = () => { saved = saved.includes(h.id) ? saved.filter((x) => x !== h.id) : [...saved, h.id]; try { localStorage.setItem("cedar-saved", JSON.stringify(saved)); } catch (e) {} render(); };
     const en = mk("button", "btn", "Enquire"); en.type = "button"; en.onclick = () => { cur = h; $("dt").textContent = "Enquire about: " + h.t; $("ok").hidden = true; $("enq").hidden = false; $("eerr").hidden = true; $("dlg").showModal(); };
     a.append(sv, en); b.appendChild(a); d.appendChild(b); $("grid").appendChild(d);
   });

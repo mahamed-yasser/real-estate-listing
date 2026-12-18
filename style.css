@@ -20,3 +20,25 @@ dialog{border:0;border-radius:16px;padding:1.4rem;width:min(92vw,420px)}dialog::
 .err{color:#b91c1c;font-size:.85rem}.okmsg{color:#166534;font-weight:600}
 footer{text-align:center;color:var(--mut);font-size:.8rem;padding:1.5rem}
 @media(max-width:900px){.filters{grid-template-columns:1fr 1fr}}@media(max-width:480px){.filters{grid-template-columns:1fr 1fr}.hero{padding-top:1.4rem}}
+
+/* ===== Professional polish layer (local redesign) ===== */
+:root{--shadow:0 18px 45px rgba(124,45,18,.14)}
+body{font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;text-rendering:optimizeLegibility}
+.demo-bar{font-weight:700}
+header{position:sticky;top:0;z-index:10;box-shadow:0 10px 30px rgba(28,25,23,.05);background:rgba(255,255,255,.95);backdrop-filter:blur(10px)}
+a:focus-visible,button:focus-visible{outline:3px solid #fdba74;outline-offset:2px}
+.hero{background:radial-gradient(560px 320px at 88% 0,#fed7aa88,transparent 60%),linear-gradient(135deg,#fff7ed,#fde8d4)}
+.hero h1{letter-spacing:-.02em}
+.filters{box-shadow:var(--shadow);border-radius:18px}
+.card{transition:.2s;box-shadow:0 2px 10px rgba(28,25,23,.03)}
+.card:hover{transform:translateY(-3px);border-color:#fdba74;box-shadow:var(--shadow)}
+.pic{position:relative;overflow:hidden;padding:0;align-items:stretch}
+.pic svg{position:absolute;inset:auto 0 0 0;width:100%;height:78%;opacity:.92}
+.pic .tag{position:absolute;top:.7rem;left:.7rem;background:rgba(255,255,255,.92);color:#7c2d12;border-radius:99px;padding:.18rem .7rem;font-size:.78rem;letter-spacing:.02em}
+.price{color:#7c2d12}
+.btn{box-shadow:0 8px 18px rgba(154,52,18,.22);transition:.18s}.btn:hover{transform:translateY(-1px)}
+.ghost{transition:.18s}
+dialog{box-shadow:var(--shadow)}
+footer{background:linear-gradient(135deg,#292524,#7c2d12);color:#fed7aa;padding:2.2rem 5vw}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr;padding:.8rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
